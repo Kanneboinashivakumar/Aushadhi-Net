@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+**/.venv/
+**/__pycache__/
+*.db
+*.db-journal
+node_modules/
+.next/
+frontend/next-env.d.ts
+.pytest_cache/
+.ruff_cache/
+*.log
+.env.local
+.vercel/
+.claude/
+.DS_Store
+# internal build notes (not part of the product)
+BUILD_STATUS.md
+AUSHADHI_NET_Claude_Build_Pack/
+.coverage
+htmlcov/
+coverage.xml
+ci.db

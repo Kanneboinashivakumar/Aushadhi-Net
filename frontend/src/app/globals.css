@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0b2634;
+  --color-navy-2: #0f3142;
+  --color-navy-3: #164357;
+  --color-teal: #087f78;
+  --color-teal-dark: #066660;
+  --color-teal-accent: #18b6a3;
+  --color-teal-soft: #e6f3f2;
+  --color-canvas: #f6f8f9;
+  --color-line: #dce5e8;
+  --color-ink: #0b2634;
+  --color-muted: #52646d;
+  --color-danger: #c93c3c;
+  --color-danger-soft: #fbeaea;
+  --color-warning: #b37a12;
+  --color-warning-soft: #fbf1de;
+  --color-success: #168a68;
+  --color-success-soft: #e3f3ed;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 12px;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+/* ---------- Motion system: short, purposeful, never blocks data ---------- */
+
+/* Scroll reveal (landing). Hidden only when JS runs; content stays visible without scripting. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 650ms var(--ease-out-soft),
+      transform 650ms var(--ease-out-soft);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal[data-dir="left"] {
+    transform: translateX(-24px);
+  }
+  .reveal[data-dir="right"] {
+    transform: translateX(24px);
+  }
+  .reveal[data-dir="zoom"] {
+    transform: scale(0.97);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes float-card {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(24 182 163 / 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgb(24 182 163 / 0);
+  }
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes row-flash {
+  from {
+    background-color: rgb(24 182 163 / 0.16);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-rise {
+    animation: rise-in 700ms var(--ease-out-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .anim-float {
+    animation: float-card 800ms var(--ease-out-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .anim-zoom {
+    animation: slow-zoom 1600ms var(--ease-out-soft) both;
+  }
+  .page-enter {
+    animation: rise-in 240ms var(--ease-out-soft) both;
+  }
+  .anim-fade {
+    animation: fade-in 220ms ease-out both;
+  }
+  .live-dot {
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  .flash {
+    animation: row-flash 1.6s ease-out;
+  }
+  dialog[open].drawer {
+    animation: drawer-in 220ms var(--ease-out-soft);
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+    animation: shimmer 1.3s infinite;
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #e8eef0;
+  border-radius: 8px;
+}
+
+dialog.drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(560px, 100vw);
+  max-width: 100vw;
+  border: 0;
+  padding: 0;
+}
+dialog.modal {
+  border: 0;
+  border-radius: 14px;
+  padding: 0;
+  width: min(520px, calc(100vw - 2rem));
+}
+dialog::backdrop {
+  background: rgb(11 38 52 / 0.45);
+}
+
+/* Leaflet: keep controls on-brand */
+.leaflet-container {
+  font: inherit;
+  background: #eef3f4;
+}
+.leaflet-control-attribution {
+  font-size: 10px;
+}
+.facility-marker {
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  box-shadow: 0 1px 4px rgb(11 38 52 / 0.35);
+  transition: transform 160ms ease-out;
+}
+.facility-marker:hover,
+.facility-marker.is-selected {
+  transform: scale(1.18);
+}
+.facility-marker.is-selected {
+  outline: 3px solid rgb(8 127 120 / 0.45);
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+}
